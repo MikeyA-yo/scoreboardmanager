@@ -17,7 +17,7 @@ export default function Home() {
           Run tournaments, classroom competitions, hackathon challenges, or casual game nights. Create an event, add teams, record session scores, and share a live updating public scoreboard.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="#create" className="group cursor-pointer bg-indigo-600 text-white px-6 py-3 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all dark:bg-indigo-500 dark:hover:bg-indigo-600">
+          <Link href="#create" className="group cursor-pointer bg-indigo-500 text-white px-6 py-3 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-indigo-600 shadow-md hover:shadow-lg transition-all">
             Create an Event <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
           <Link href="#how-it-works" className="border px-6 py-3 rounded-md text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">How it works</Link>

@@ -59,7 +59,7 @@ export default function EventForm() {
           ))}
         </div>
       </div>
-      <button disabled={loading} className="bg-black text-white px-4 py-2 rounded disabled:opacity-50">{loading? 'Creating...' : 'Create Event'}</button>
+      <button disabled={loading} className="cursor-pointer bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">{loading? 'Creating...' : 'Create Event'}</button>
       {message && <p className="text-sm text-gray-600">{message}</p>}
     </form>
   );
