@@ -17,17 +17,38 @@ export default function Home() {
           Run tournaments, classroom competitions, hackathon challenges, or casual game nights. Create an event, add teams, record session scores, and share a live updating public scoreboard.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="#create" className="group bg-black text-white px-6 py-3 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90">
-            Get Started <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          <Link href="#create" className="group cursor-pointer bg-indigo-600 text-white px-6 py-3 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all dark:bg-indigo-500 dark:hover:bg-indigo-600">
+            Create an Event <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
-          <Link href="/login" className="border px-6 py-3 rounded-md text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">Login</Link>
-          <Link href="/signup" className="border px-6 py-3 rounded-md text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">Sign Up</Link>
+          <Link href="#how-it-works" className="border px-6 py-3 rounded-md text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">How it works</Link>
         </div>
-        <p className="text-xs uppercase tracking-wider text-gray-400">No refresh needed • Session-based scoring • Mobile friendly</p>
+        <p className="text-xs uppercase tracking-wider text-gray-400">No account needed • Live updates • Mobile friendly</p>
       </header>
 
+      <section id="how-it-works" className="scroll-mt-28 space-y-6">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight mb-2">How it works</h2>
+          <p className="text-sm text-gray-600 dark:text-gray-400 max-w-2xl">
+            No account required. Create an event in seconds, score across rounds, and share a live link with anyone watching.
+          </p>
+        </div>
+        <ol className="grid sm:grid-cols-3 gap-6">
+          {[
+            { step: '1', title: 'Create an event', body: 'Pick a unique event name, list your teams (up to 10), and optionally set a management password to restrict editing.' },
+            { step: '2', title: 'Add sessions & scores', body: 'Open the management console to add rounds or sessions. Enter each team\'s score per session — totals are computed automatically.' },
+            { step: '3', title: 'Share the public link', body: 'Send spectators the public scoreboard URL. Scores refresh live every few seconds — no page reload needed.' },
+          ].map(({ step, title, body }) => (
+            <li key={step} className="rounded-lg border bg-white/60 dark:bg-black/30 backdrop-blur p-5 flex flex-col gap-3 shadow-sm">
+              <span className="w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-sm font-bold">{step}</span>
+              <h3 className="font-semibold text-base">{title}</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="space-y-8">
-        <h2 className="text-xl font-semibold tracking-tight">Why this app?</h2>
+        <h2 className="text-xl font-semibold tracking-tight">What you get</h2>
         <LandingFeatures />
       </section>
 
@@ -45,7 +66,7 @@ export default function Home() {
       </section>
 
       <footer className="text-xs text-gray-500 text-center pb-10 border-t pt-6">
-        <p>Roadmap: user accounts, role-based permissions, richer analytics, export.</p>
+        <p>Built for tournaments, classrooms, hackathons, quiz nights, and anything scored by rounds.</p>
       </footer>
     </div>
   );

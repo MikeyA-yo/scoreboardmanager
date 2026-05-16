@@ -1,37 +1,37 @@
 "use client";
 import { motion } from 'motion/react';
-import { Trophy, Users, RefreshCcw, ShieldCheck, LineChart, Lock } from 'lucide-react';
+import { Trophy, Users, RefreshCcw, ShieldCheck, LineChart, Link2 } from 'lucide-react';
 
 const FEATURES = [
   {
     icon: Trophy,
     title: 'Session-Based Scoring',
-    desc: 'Track scores across multiple sessions or rounds with automatic totals.'
+    desc: 'Track scores across multiple rounds or sessions with automatic cumulative totals.'
   },
   {
     icon: Users,
     title: 'Up to 10 Teams',
-    desc: 'Flexible event design supporting small duels to larger group contests.'
+    desc: 'Supports everything from head-to-head duels to larger group competitions.'
   },
   {
     icon: RefreshCcw,
     title: 'Live Updates',
-    desc: 'Spectators see fresh scores every few seconds—no manual refresh needed.'
+    desc: 'Spectators see fresh scores every few seconds — no manual refresh needed.'
   },
   {
     icon: ShieldCheck,
-    title: 'Managed Editing',
-    desc: 'Protect events with a management password (auth integration coming).'
+    title: 'Password-Protected Editing',
+    desc: 'Set an optional management password so only you can add or change scores.'
   },
   {
     icon: LineChart,
     title: 'Instant Totals',
-    desc: 'Totals recompute automatically as you edit session values.'
+    desc: 'Totals recompute automatically the moment you update any session score.'
   },
   {
-    icon: Lock,
-    title: 'Future Auth',
-    desc: 'Roadmap: creator accounts, roles, and secure ownership.'
+    icon: Link2,
+    title: 'Two-Link System',
+    desc: 'One public link for spectators, one private manage link for the scorekeeper — share only what you need to.'
   }
 ];
 
