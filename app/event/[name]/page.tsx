@@ -1,23 +1,58 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { getDb } from "@/lib/mongodb";
+import { getEventByName } from "@/lib/events";
 import { formatEventTitle } from "@/lib/scoreboard";
-import { EventDoc, computeTotals } from "@/types/models";
+import { eventMetaDescription } from "@/lib/seo";
+import { computeTotals } from "@/types/models";
 import PublicEventClient from "@/components/PublicEventClient";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ name: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ name: string }>;
+}): Promise<Metadata> {
   const { name } = await params;
+  const title = formatEventTitle(name);
+  const event = await getEventByName(name);
+
+  if (!event) {
+    return {
+      title: "Event not found",
+      description: "This scoreboard does not exist.",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const description = eventMetaDescription({
+    title,
+    description: event.description,
+    teams: event.teams.length,
+    rounds: event.sessions.length,
+  });
+
   return {
-    title: formatEventTitle(name),
-    description: `Live scoreboard for ${formatEventTitle(name)}.`,
+    title,
+    description,
+    alternates: { canonical: `/event/${name}` },
+    openGraph: {
+      title: `${title} · Live Scoreboard`,
+      description,
+      url: `/event/${name}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · Live Scoreboard`,
+      description,
+    },
   };
 }
 
 export default async function PublicEventPage({ params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
-  const db = await getDb();
-  const event = await db.collection<EventDoc>("events").findOne({ name });
+  const event = await getEventByName(name);
 
   if (!event) {
     return (

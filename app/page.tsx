@@ -1,24 +1,63 @@
+import type { Metadata } from "next";
 import EventForm from "@/components/EventForm";
 import { DemoScoreboard } from "@/components/DemoScoreboard";
+import { JsonLd } from "@/components/JsonLd";
 import { LandingFeatures } from "@/components/LandingFeatures";
 import { OpenEventForm } from "@/components/OpenEventForm";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, getSiteUrl } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 
-export const metadata = {
-  title: "Live Scoreboard",
-  description: "Create, manage, and share a live ranked scoreboard. Export standings as PDF or PowerPoint.",
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function Home() {
+  const siteUrl = getSiteUrl();
+
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-16 px-4 py-10 sm:px-6 sm:py-14">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: SITE_NAME,
+          url: siteUrl,
+          description: SITE_DESCRIPTION,
+          applicationCategory: "SportsApplication",
+          operatingSystem: "Any",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          featureList: [
+            "Live ranked scoreboard",
+            "Public standings link",
+            "Round-by-round scoring",
+            "PDF export",
+            "PowerPoint export",
+          ],
+        }}
+      />
       <header className="mx-auto max-w-3xl space-y-5 text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Live event scoring</p>
         <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-6xl">
           Run the board. Share the standings.
         </h1>
         <p className="text-pretty text-lg leading-relaxed text-muted">
-          Create an event, add teams, enter round scores, and send one public link. The table ranks itself, stays live, and downloads as PDF or PowerPoint.
+          A free live scoreboard for tournaments, classrooms, quiz nights, and hackathons. Add teams, enter round scores, and share one public link. Rankings update as you score, and you can download the board as PDF or PowerPoint.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <a href="#create" className="btn btn-primary">

@@ -1,23 +1,29 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { getDb } from "@/lib/mongodb";
+import { getEventByName } from "@/lib/events";
 import { formatEventTitle } from "@/lib/scoreboard";
-import { EventDoc, computeTotals } from "@/types/models";
+import { computeTotals } from "@/types/models";
 import ManageEventClient from "@/components/ManageEventClient";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ name: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ name: string }>;
+}): Promise<Metadata> {
   const { name } = await params;
+  const title = formatEventTitle(name);
   return {
-    title: `Manage ${formatEventTitle(name)}`,
-    description: `Update scores for ${formatEventTitle(name)}.`,
+    title: `Manage ${title}`,
+    description: `Update round scores for ${title}. This page is for the scorekeeper.`,
+    robots: { index: false, follow: false },
   };
 }
 
 export default async function ManageEventPage({ params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
-  const db = await getDb();
-  const event = await db.collection<EventDoc>("events").findOne({ name });
+  const event = await getEventByName(name);
 
   if (!event) {
     return (
