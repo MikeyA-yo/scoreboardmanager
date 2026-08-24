@@ -25,21 +25,57 @@ export interface EventDoc {
   updatedAt: Date;
 }
 
+export interface SessionView {
+  name: string;
+  scores: number[];
+}
+
 export interface PublicEventDTO {
   name: string;
   description?: string;
   teams: string[];
-  sessions: { name: string; scores: number[] }[];
+  sessions: SessionView[];
   totals: number[];
   updatedAt: string;
+  hasPassword?: boolean;
 }
 
-export function computeTotals(event: EventDoc): number[] {
+export interface RankedTeam {
+  teamIndex: number;
+  team: string;
+  total: number;
+  rank: number;
+  scores: number[];
+}
+
+export function computeTotals(event: { teams: string[]; sessions: { scores: number[] }[] }): number[] {
   const totals = new Array(event.teams.length).fill(0);
-  for (const s of event.sessions) {
-    s.scores.forEach((v, i) => {
-      totals[i] += v;
+  for (const session of event.sessions) {
+    session.scores.forEach((value, index) => {
+      totals[index] += Number(value) || 0;
     });
   }
   return totals;
+}
+
+export function rankTeams(event: PublicEventDTO): RankedTeam[] {
+  const order = event.teams.map((_, index) => index).toSorted((a, b) => {
+    const totalDelta = event.totals[b] - event.totals[a];
+    return totalDelta !== 0 ? totalDelta : a - b;
+  });
+
+  const ranked: RankedTeam[] = [];
+  for (let position = 0; position < order.length; position++) {
+    const teamIndex = order[position];
+    const previous = ranked[position - 1];
+    const total = event.totals[teamIndex] ?? 0;
+    ranked.push({
+      teamIndex,
+      team: event.teams[teamIndex],
+      total,
+      rank: previous && previous.total === total ? previous.rank : position + 1,
+      scores: event.sessions.map((session) => session.scores[teamIndex] ?? 0),
+    });
+  }
+  return ranked;
 }

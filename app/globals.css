@@ -1,26 +1,331 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3efe4;
+  --foreground: #16130f;
+  --card: #fffdf7;
+  --muted: #6d665a;
+  --line: #e4dccb;
+  --accent: #c45c26;
+  --accent-hover: #a94c1d;
+  --teal: #1f4e5a;
+  --teal-hover: #173d46;
+  --score: #1f4e5a;
+  --gold: #c9a227;
+  --silver: #8d929b;
+  --bronze: #b56d32;
+  --leader: #f8ebc4;
+  --shadow: 0 18px 40px -24px rgb(22 19 15 / 0.35);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-teal: var(--teal);
+  --color-score: var(--score);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #12110e;
+    --foreground: #f4efe4;
+    --card: #1b1914;
+    --muted: #b4aa9a;
+    --line: #322e26;
+    --accent: #e07a3d;
+    --accent-hover: #ef8b51;
+    --teal: #1f4e5a;
+    --teal-hover: #173d46;
+    --score: #8ec9d4;
+    --gold: #e0bc4a;
+    --silver: #c0c4cc;
+    --bronze: #d38a4e;
+    --leader: #3a3118;
+    --shadow: 0 18px 40px -20px rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}
+
+html {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1200px 520px at 8% -12%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 50%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 80;
+  border-radius: 8px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field:focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 28%, transparent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  touch-action: manipulation;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 30%, transparent);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+}
+
+.btn-teal:hover:not(:disabled) {
+  background: var(--teal-hover);
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--foreground) 28%, var(--line));
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.panel {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.scoreboard-wrap {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.scoreboard {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.scoreboard th,
+.scoreboard td {
+  padding: 12px 14px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.scoreboard thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: color-mix(in srgb, var(--teal) 92%, #000);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.scoreboard thead th.col-rank,
+.scoreboard thead th.col-team {
+  text-align: left;
+}
+
+.scoreboard tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--foreground) 3.5%, var(--card));
+}
+
+.scoreboard tbody tr:nth-child(odd) td {
+  background: var(--card);
+}
+
+.scoreboard tbody tr.is-leader td {
+  background: var(--leader);
+}
+
+.scoreboard tbody tr:hover td {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.scoreboard .col-rank,
+.scoreboard .col-team,
+.scoreboard .col-total {
+  position: sticky;
+  background: inherit;
+}
+
+.scoreboard .col-rank {
+  left: 0;
+  z-index: 2;
+  width: 72px;
+}
+
+.scoreboard .col-team {
+  left: 72px;
+  z-index: 2;
+  min-width: 160px;
+  font-weight: 650;
+}
+
+.scoreboard .col-total {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.scoreboard .col-score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard thead .col-rank,
+.scoreboard thead .col-team {
+  z-index: 4;
+  background: color-mix(in srgb, var(--teal) 92%, #000);
+}
+
+.score-input {
+  width: 76px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  color: inherit;
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-input:focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 24%, transparent);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #16a34a;
+  box-shadow: 0 0 0 0 rgb(22 163 74 / 0.7);
+  animation: pulse-live 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
+
+@keyframes pulse-live {
+  0% {
+    box-shadow: 0 0 0 0 rgb(22 163 74 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgb(22 163 74 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(22 163 74 / 0);
+  }
 }

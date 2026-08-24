@@ -1,63 +1,74 @@
 "use client";
-import { useEffect, useState } from 'react';
 
-interface Session { name: string; scores: number[]; }
-interface EventData { name: string; description?: string; teams: string[]; sessions: Session[]; totals: number[]; updatedAt: string; }
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Pencil } from "lucide-react";
+import { PublicEventDTO } from "@/types/models";
+import { formatEventTitle, formatUpdatedAt } from "@/lib/scoreboard";
+import { ExportActions } from "@/components/ExportActions";
+import { Podium, ScoreboardTable } from "@/components/ScoreboardTable";
 
-export default function PublicEventClient({ initial, name }: { initial: EventData; name: string }) {
-  const [data, setData] = useState<EventData>(initial);
-  const [error, setError] = useState<string|undefined>();
+export default function PublicEventClient({
+  initial,
+  name,
+}: {
+  initial: PublicEventDTO;
+  name: string;
+}) {
+  const [data, setData] = useState<PublicEventDTO>(initial);
+  const [error, setError] = useState<string | undefined>();
 
   useEffect(() => {
-    const id = setInterval(async () => {
+    const id = window.setInterval(async () => {
       try {
-        const res = await fetch(`/api/events/${name}`, { cache: 'no-store' });
+        const res = await fetch(`/api/events/${name}`, { cache: "no-store" });
         const json = await res.json();
-        if (res.ok) {
-          // Only update if changed (basic shallow comparison on updatedAt)
-          if (json.updatedAt !== data.updatedAt) {
-            setData(json);
-          }
-        } else {
-          setError(json.error || 'Error fetching');
+        if (!res.ok) {
+          setError(json.error || "Could not refresh the board");
+          return;
         }
-      } catch (e:any) {
-        setError(e.message);
+        setError(undefined);
+        setData((current) => (json.updatedAt === current.updatedAt ? current : json));
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not refresh the board");
       }
     }, 5000);
-    return () => clearInterval(id);
-  }, [name, data.updatedAt]);
+    return () => window.clearInterval(id);
+  }, [name]);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">{data.name}</h1>
-        {data.description && <p className="text-gray-600 text-sm">{data.description}</p>}
+    <div className="space-y-8">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 text-sm font-medium text-muted">
+            <span className="live-dot" aria-hidden="true" />
+            Live board
+          </div>
+          <h1 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+            {formatEventTitle(data.name)}
+          </h1>
+          {data.description ? <p className="max-w-2xl text-muted">{data.description}</p> : null}
+          <p className="text-xs text-muted" suppressHydrationWarning>
+            Updates every 5s · Last change {formatUpdatedAt(data.updatedAt)}
+          </p>
+        </div>
+        <div className="flex flex-col items-stretch gap-3 sm:items-end">
+          <ExportActions event={data} publicPath={`/event/${name}`} />
+          <Link href={`/event/${name}/manage`} className="btn btn-ghost self-start sm:self-end">
+            <Pencil size={16} aria-hidden="true" />
+            I’m the scorekeeper
+          </Link>
+        </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm border">
-          <thead>
-            <tr>
-              <th className="border px-2 py-1 text-left">Team</th>
-              <th className="border px-2 py-1 text-right">Total</th>
-              {data.sessions.map((s,i)=>(<th key={i} className="border px-2 py-1 text-right">{s.name}</th>))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.teams.map((team,i)=> (
-              <tr key={i}>
-                <td className="border px-2 py-1">{team}</td>
-                <td className="border px-2 py-1 text-right font-semibold">{data.totals[i]}</td>
-                {data.sessions.map((s,j)=>(
-                  <td key={j} className="border px-2 py-1 text-right">{s.scores[i]}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="text-xs text-gray-500">Auto-updates every 5s. Last update: {new Date(data.updatedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', hour12: true })}</p>
-      {error && <p className="text-xs text-red-600">{error}</p>}
+
+      <Podium event={data} />
+      <ScoreboardTable event={data} />
+
+      {error ? (
+        <p className="text-sm text-red-700 dark:text-red-400" role="status">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -1,72 +1,96 @@
-import Link from 'next/link';
-import EventForm from '@/components/EventForm';
-import { LandingFeatures } from '@/components/LandingFeatures';
-import { ArrowRight } from 'lucide-react';
+import EventForm from "@/components/EventForm";
+import { DemoScoreboard } from "@/components/DemoScoreboard";
+import { LandingFeatures } from "@/components/LandingFeatures";
+import { OpenEventForm } from "@/components/OpenEventForm";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: 'Live Scoreboard Management',
-  description: 'Create, manage, and share real-time multi-team event scoreboards with session-based scoring.'
+  title: "Live Scoreboard",
+  description: "Create, manage, and share a live ranked scoreboard. Export standings as PDF or PowerPoint.",
 };
 
 export default function Home() {
   return (
-    <div className="min-h-screen px-6 py-12 flex flex-col gap-20 max-w-7xl mx-auto">
-      <header className="space-y-6 text-center">
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-b from-black to-neutral-600 dark:from-white dark:to-neutral-500 bg-clip-text text-transparent">Live Scoreboard Management</h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-          Run tournaments, classroom competitions, hackathon challenges, or casual game nights. Create an event, add teams, record session scores, and share a live updating public scoreboard.
+    <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-16 px-4 py-10 sm:px-6 sm:py-14">
+      <header className="mx-auto max-w-3xl space-y-5 text-center">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Live event scoring</p>
+        <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-6xl">
+          Run the board. Share the standings.
+        </h1>
+        <p className="text-pretty text-lg leading-relaxed text-muted">
+          Create an event, add teams, enter round scores, and send one public link. The table ranks itself, stays live, and downloads as PDF or PowerPoint.
         </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link href="#create" className="group cursor-pointer bg-indigo-500 text-white px-6 py-3 rounded-md text-sm font-medium flex items-center gap-2 hover:bg-indigo-600 shadow-md hover:shadow-lg transition-all">
-            Create an Event <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <Link href="#how-it-works" className="border px-6 py-3 rounded-md text-sm font-medium hover:bg-black/5 dark:hover:bg-white/10">How it works</Link>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a href="#create" className="btn btn-primary">
+            Create an event <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="#how-it-works" className="btn btn-secondary">
+            How it works
+          </a>
         </div>
-        <p className="text-xs uppercase tracking-wider text-gray-400">No account needed • Live updates • Mobile friendly</p>
       </header>
+
+      <section id="create" className="scroll-mt-28 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+        <div className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight">Create an event</h2>
+          <p className="max-w-xl text-sm text-muted">
+            Name the event, add teams, and optionally lock editing. You’ll land on the scorekeeper page next.
+          </p>
+          <EventForm />
+        </div>
+        <div className="space-y-4 lg:pt-16">
+          <OpenEventForm />
+          <div className="panel space-y-3 p-5 text-sm text-muted">
+            <p className="font-semibold text-foreground">Two links, one job</p>
+            <p>
+              <code className="rounded bg-background px-1.5 py-0.5 text-xs" translate="no">
+                /event/your-event
+              </code>{" "}
+              is the public board.{" "}
+              <code className="rounded bg-background px-1.5 py-0.5 text-xs" translate="no">
+                /event/your-event/manage
+              </code>{" "}
+              is where you add rounds and points.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section id="how-it-works" className="scroll-mt-28 space-y-6">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight mb-2">How it works</h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 max-w-2xl">
-            No account required. Create an event in seconds, score across rounds, and share a live link with anyone watching.
+          <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">
+            No account. Create, score, share.
           </p>
         </div>
-        <ol className="grid sm:grid-cols-3 gap-6">
+        <ol className="grid gap-4 sm:grid-cols-3">
           {[
-            { step: '1', title: 'Create an event', body: 'Pick a unique event name, list your teams (up to 10), and optionally set a management password to restrict editing.' },
-            { step: '2', title: 'Add sessions & scores', body: 'Open the management console to add rounds or sessions. Enter each team\'s score per session — totals are computed automatically.' },
-            { step: '3', title: 'Share the public link', body: 'Send spectators the public scoreboard URL. Scores refresh live every few seconds — no page reload needed.' },
+            { step: "1", title: "Create", body: "Pick a name, list 2–10 teams, and set a scorekeeper password if you want one." },
+            { step: "2", title: "Score", body: "Add a round, enter points, save. Totals and ranks update on their own." },
+            { step: "3", title: "Share or export", body: "Send the public link, or download a PDF / PowerPoint of the current standings." },
           ].map(({ step, title, body }) => (
-            <li key={step} className="rounded-lg border bg-white/60 dark:bg-black/30 backdrop-blur p-5 flex flex-col gap-3 shadow-sm">
-              <span className="w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-sm font-bold">{step}</span>
-              <h3 className="font-semibold text-base">{title}</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{body}</p>
+            <li key={step} className="panel flex flex-col gap-3 p-5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">
+                {step}
+              </span>
+              <h3 className="text-base font-semibold">{title}</h3>
+              <p className="text-sm leading-relaxed text-muted">{body}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="space-y-8">
-        <h2 className="text-xl font-semibold tracking-tight">What you get</h2>
+      <section className="space-y-6">
+        <DemoScoreboard />
+      </section>
+
+      <section className="space-y-6">
+        <h2 className="text-2xl font-semibold tracking-tight">What you get</h2>
         <LandingFeatures />
       </section>
 
-      <section id="create" className="scroll-mt-28 space-y-8">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight mb-2">Create an Event</h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xl">Define a unique event name (used in the URL), list teams, optionally set a management password. You&apos;ll be taken to the management console to add sessions and scores.</p>
-        </div>
-        <EventForm />
-      </section>
-
-      <section className="rounded-xl border bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-950 dark:to-neutral-900 p-8 flex flex-col gap-4 text-center">
-        <h3 className="text-lg font-semibold">How sharing works</h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Give spectators the public link <code className="px-1 py-0.5 rounded bg-black/5 dark:bg-white/10 text-xs">/event/&lt;eventName&gt;</code>. Keep <code className="px-1 py-0.5 rounded bg-black/5 dark:bg-white/10 text-xs">/event/&lt;eventName&gt;/manage</code> private for editing scores. A new session can represent a round, inning, quiz question set, sprint, or any scoring block.</p>
-      </section>
-
-      <footer className="text-xs text-gray-500 text-center pb-10 border-t pt-6">
-        <p>Built for tournaments, classrooms, hackathons, quiz nights, and anything scored by rounds.</p>
+      <footer className="border-t border-line pb-8 pt-6 text-center text-xs text-muted">
+        Built for tournaments, classrooms, hackathons, quiz nights, and anything scored by rounds.
       </footer>
     </div>
   );

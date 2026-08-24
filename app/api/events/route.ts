@@ -12,7 +12,11 @@ export async function POST(req: NextRequest) {
       return Response.json({ error: 'Invalid name (alphanumeric and dashes only)' }, { status: 400 });
     }
     if (!Array.isArray(teams) || teams.length < 2 || teams.length > 10) {
-      return Response.json({ error: 'Teams must be 2-10 names' }, { status: 400 });
+      return Response.json({ error: 'Add between 2 and 10 team names' }, { status: 400 });
+    }
+    const cleanedTeams = teams.map((team: string) => String(team).trim()).filter(Boolean);
+    if (cleanedTeams.length !== teams.length) {
+      return Response.json({ error: 'Every team needs a name' }, { status: 400 });
     }
     const db = await getDb();
     const existing = await db.collection<EventDoc>('events').findOne({ name });
@@ -26,7 +30,7 @@ export async function POST(req: NextRequest) {
       description,
       creatorId: creatorId ?? 'anon', // placeholder until auth integration
       managementPasswordHash,
-      teams,
+      teams: cleanedTeams,
       sessions: [],
       createdAt: now,
       updatedAt: now,
